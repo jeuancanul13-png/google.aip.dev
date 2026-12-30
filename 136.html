@@ -8,9 +8,9 @@
     <link href="//fonts.googleapis.com/css?family=Roboto:100,300,400,500,700|Google+Sans:400,500|Product+Sans:400&amp;lang=en" rel="stylesheet"></link>
     <link rel="shortcut icon" href="/assets/favicon.ico">
     <link rel="stylesheet" type="text/css" media="screen" href="//www.gstatic.com/glue/v22_1/glue.min.css">
-    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=d3db1a06">
-    <link rel="stylesheet" type="text/css" media="print" href="/assets/css/print.css?v=d3db1a06">
-    <script type="text/javascript" src="//code.jquery.com/jquery-3.4.0.min.js"></script>
+    <link rel="stylesheet" type="text/css" media="screen" href="/assets/css/style.css?v=b62f7695">
+    <link rel="stylesheet" type="text/css" media="print" href="/assets/css/print.css?v=b62f7695">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha384-1H217gwSVyLSIfaLxHbE7dRb3v4mYCKbpQvzx0cegeju1MVsGrX5xXxAvs/HgeFs" crossorigin="anonymous"></script>
     <script type="text/javascript" src="//www.gstatic.com/glue/latest/glue-detect.min.js"></script>
     <script type="text/javascript">
       $('html').css('visibility', 'hidden');
@@ -18,7 +18,7 @@
         $('html').css('visibility', 'visible');
       });
     </script>
-    <script type="text/javascript" src="/assets/js/global.js?v=d3db1a06"></script>
+    <script type="text/javascript" src="/assets/js/global.js?v=b62f7695"></script>
     
 <script type="text/javascript" src="/assets/js/syntax.js"></script>
 
@@ -490,6 +490,12 @@
       </a>
     </li>
     <li class="nav-item">
+      <a href="/184">
+        <span class="aip-number">184</span>
+        API version identifiers
+      </a>
+    </li>
+    <li class="nav-item">
       <a href="/185">
         <span class="aip-number">185</span>
         API Versioning
@@ -707,11 +713,11 @@ to contort things to endeavor to make the standard methods "sort of work".)</p>
 <p>While custom methods vary widely in how they are designed, many principles
 apply consistently:</p>
 <div class="highlight language-proto"><pre><span></span><code><span class="c1">// Archives the given book.</span>
-<span class="k">rpc</span> <span class="n">ArchiveBook</span><span class="p">(</span><span class="n">ArchiveBookRequest</span><span class="p">)</span> <span class="k">returns</span> <span class="p">(</span><span class="n">ArchiveBookResponse</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">option</span> <span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">post</span><span class="o">:</span> <span class="s">&quot;/v1/{name=publishers/*/books/*}:archive&quot;</span>
-    <span class="n">body</span><span class="o">:</span> <span class="s">&quot;*&quot;</span>
-  <span class="p">};</span>
+<span class="k">rpc</span><span class="w"> </span><span class="n">ArchiveBook</span><span class="p">(</span><span class="n">ArchiveBookRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">ArchiveBookResponse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">option</span><span class="w"> </span><span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">post</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;/v1/{name=publishers/*/books/*}:archive&quot;</span>
+<span class="w">    </span><span class="n">body</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span>
+<span class="w">  </span><span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Note:</strong> The pattern above shows a custom method that operates on a specific
@@ -730,7 +736,11 @@ services. The bullets below apply in all three cases.</p>
 </ul>
 </li>
 <li>The HTTP method <strong>must</strong> be <code>GET</code> or <code>POST</code>:<ul>
-<li><code>GET</code> <strong>must</strong> be used for methods retrieving data or resource state.</li>
+<li><code>GET</code> <strong>must</strong> be used for methods retrieving data or resource state.<ul>
+<li><code>POST</code> <strong>may</strong> be used for data retrieval methods if the request payload could
+  exceed URL size limitations, thus requiring a <code>body</code>.</li>
+</ul>
+</li>
 <li><code>POST</code> <strong>must</strong> be used if the method has side effects or mutates resources
   or data.</li>
 </ul>
@@ -758,11 +768,11 @@ services. The bullets below apply in all three cases.</p>
 <p>Custom methods <strong>must</strong> operate on a resource if the API can be modeled
 as such:</p>
 <div class="highlight language-proto"><pre><span></span><code><span class="c1">// Archives the given book.</span>
-<span class="k">rpc</span> <span class="n">ArchiveBook</span><span class="p">(</span><span class="n">ArchiveBookRequest</span><span class="p">)</span> <span class="k">returns</span> <span class="p">(</span><span class="n">ArchiveBookResponse</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">option</span> <span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">post</span><span class="o">:</span> <span class="s">&quot;/v1/{name=publishers/*/books/*}:archive&quot;</span>
-    <span class="n">body</span><span class="o">:</span> <span class="s">&quot;*&quot;</span>
-  <span class="p">};</span>
+<span class="k">rpc</span><span class="w"> </span><span class="n">ArchiveBook</span><span class="p">(</span><span class="n">ArchiveBookRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">ArchiveBookResponse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">option</span><span class="w"> </span><span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">post</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;/v1/{name=publishers/*/books/*}:archive&quot;</span>
+<span class="w">    </span><span class="n">body</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span>
+<span class="w">  </span><span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
@@ -773,11 +783,11 @@ as such:</p>
 <p>While most custom methods operate on a single resource, some custom methods
 <strong>may</strong> operate on a collection instead:</p>
 <div class="highlight language-proto"><pre><span></span><code><span class="c1">// Sorts the books from this publisher.</span>
-<span class="k">rpc</span> <span class="n">SortBooks</span><span class="p">(</span><span class="n">SortBooksRequest</span><span class="p">)</span> <span class="k">returns</span> <span class="p">(</span><span class="n">SortBooksResponse</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">option</span> <span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">post</span><span class="o">:</span> <span class="s">&quot;/v1/{parent=publishers/*}/books:sort&quot;</span>
-    <span class="n">body</span><span class="o">:</span> <span class="s">&quot;*&quot;</span>
-  <span class="p">};</span>
+<span class="k">rpc</span><span class="w"> </span><span class="n">SortBooks</span><span class="p">(</span><span class="n">SortBooksRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">SortBooksResponse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">option</span><span class="w"> </span><span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">post</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;/v1/{parent=publishers/*}/books:sort&quot;</span>
+<span class="w">    </span><span class="n">body</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span>
+<span class="w">  </span><span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
@@ -790,11 +800,11 @@ as such:</p>
 generally <em>stateless</em>: they accept a request and return a response, and have no
 permanent effect on data within the API.</p>
 <div class="highlight language-proto"><pre><span></span><code><span class="c1">// Translates the provided text from one language to another.</span>
-<span class="k">rpc</span> <span class="n">TranslateText</span><span class="p">(</span><span class="n">TranslateTextRequest</span><span class="p">)</span> <span class="k">returns</span> <span class="p">(</span><span class="n">TranslateTextResponse</span><span class="p">)</span> <span class="p">{</span>
-  <span class="k">option</span> <span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="n">post</span><span class="o">:</span> <span class="s">&quot;/v1/{project=projects/*}:translateText&quot;</span>
-    <span class="n">body</span><span class="o">:</span> <span class="s">&quot;*&quot;</span>
-  <span class="p">};</span>
+<span class="k">rpc</span><span class="w"> </span><span class="n">TranslateText</span><span class="p">(</span><span class="n">TranslateTextRequest</span><span class="p">)</span><span class="w"> </span><span class="k">returns</span><span class="w"> </span><span class="p">(</span><span class="n">TranslateTextResponse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">option</span><span class="w"> </span><span class="p">(</span><span class="n">google.api.http</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">post</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;/v1/{project=projects/*}:translateText&quot;</span>
+<span class="w">    </span><span class="n">body</span><span class="o">:</span><span class="w"> </span><span class="s">&quot;*&quot;</span>
+<span class="w">  </span><span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
@@ -827,6 +837,18 @@ which methods do not mutate data, and which ones do. Methods that only
 read data have first-class concepts in some clients (DataSources in
 Terraform) and clearly indicate to a user which methods can be called
 without risk of runtime impact.</p>
+<p>Allowing <code>POST</code> to be used for requests which would otherwise be made using
+<code>GET</code> is a convenience:</p>
+<ul>
+<li>It avoids large query strings leading to requests which violate URL size
+  limitations.</li>
+<li>It allows clients to implement a single way of serializing request data, or
+  at least avoids them from having to implement complex rules for repeated
+  fields etc.</li>
+<li>It allows RPCs which might normally be simple to still contain data for
+  complex situations where that data may not be representable via query
+  parameters.</li>
+</ul>
 <h3 id="disallowing-prepositions">Disallowing prepositions</h3>
 <p>Generally, method names with prepositions indicate that a new method is being
 used where a field should instead be added to an existing method, or the method
@@ -847,6 +869,7 @@ which generate both synchronous and asynchronous methods to call the RPC in some
 languages.</p>
 <h2 id="changelog">Changelog</h2>
 <ul>
+<li><strong>2026-06-09:</strong> Allow complex GET to be POST if necessary.</li>
 <li><strong>2025-05-12:</strong> Extend disallowing prepositions rationale.</li>
 <li><strong>2025-01-09:</strong> Add original rationale for disallowing prepositions in names.</li>
 <li><strong>2023-11-16:</strong> Included link to <a href="/127">AIP-127</a> "HTTP and gRPC Transcoding" for guidance on body definition.</li>
